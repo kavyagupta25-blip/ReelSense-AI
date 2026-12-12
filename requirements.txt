@@ -1,0 +1,17 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+scipy
+jupyter
+ipykernel
+sqlalchemy
+python-dotenv
+fastapi
+uvicorn
+pydantic
+streamlit
+xgboost
+joblib
+pytest
