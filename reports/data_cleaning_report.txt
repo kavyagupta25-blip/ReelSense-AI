@@ -1,0 +1,140 @@
+
+==============================================================================
+1. INPUT DATA PROFILE
+==============================================================================
+Rows: 12,530,806
+Columns: 8
+Column names: user_id, video_id, play_duration, video_duration, time, date, timestamp, watch_ratio
+
+Data types:
+  user_id             : int32
+  video_id            : int32
+  play_duration       : int32
+  video_duration      : int32
+  time                : string
+  date                : int32
+  timestamp           : float64
+  watch_ratio         : float64
+
+Missing values:
+  user_id             :            0 (0.0000%)
+  video_id            :            0 (0.0000%)
+  play_duration       :            0 (0.0000%)
+  video_duration      :            0 (0.0000%)
+  time                :            0 (0.0000%)
+  date                :            0 (0.0000%)
+  timestamp           :            0 (0.0000%)
+  watch_ratio         :            0 (0.0000%)
+
+==============================================================================
+REELSENSE AI - KUAIREC BIG_MATRIX DATA CLEANING REPORT
+==============================================================================
+Generated: 2026-12-14T13:13:59
+Python version: 3.14.11
+Pandas version: 3.1.2
+Loading mode: Optimized dtypes
+
+==============================================================================
+1. INPUT DATA
+==============================================================================
+Input file: C:\Users\aanya\OneDrive\Desktop\ReelSense-AI\data\raw\KuaiRec.zip\KuaiRec\KuaiRec 2.0\data\big_matrix.csv
+Raw rows: 12,530,806
+Raw columns: 8
+Raw file size: 1,033.33 MiB
+
+==============================================================================
+2. EXACT DUPLICATE REMOVAL
+==============================================================================
+Rows in repeated key groups: 1,935,714
+Fully identical duplicate rows removed: 965,819
+  Rationale: fully identical rows are treated as duplicate records and one copy is retained.
+  This is a deduplication assumption; identical rows cannot be conclusively distinguished from separate but identically recorded events using these columns alone.
+  Rows sharing user_id, video_id and timestamp but differing in other columns are retained.
+
+==============================================================================
+3. INVALID ROW DETECTION
+==============================================================================
+missing_required                :            0
+negative_user_id                :            0
+negative_video_id               :            0
+negative_play_duration          :            0
+non_positive_video_duration     :            0
+negative_watch_ratio            :            0
+non_finite                      :            0
+non_integer_values              :            0
+
+Total invalid rows removed: 0
+
+==============================================================================
+4. WATCH RATIO VALIDATION
+==============================================================================
+Rows compared: 11,564,987
+Mean absolute difference: 0.0000000001
+Maximum absolute difference: 0.0000958008
+Rows above tolerance (0.001): 0
+Missing watch_ratio values derived: 0
+
+Watch ratio policy:
+  - watch_ratio > 1 is retained because replays can be legitimate.
+  - watch_ratio is not capped or clipped.
+  - watch_ratio > 10 is flagged separately, not deleted.
+
+==============================================================================
+5. WATCH RATIO DISTRIBUTION
+==============================================================================
+zero                :      221,968 (1.9193%)
+above_1             :    3,924,796 (33.9369%)
+above_2             :      868,117 (7.5064%)
+above_5             :      106,505 (0.9209%)
+above_10            :       30,702 (0.2655%)
+above_100           :          319 (0.0028%)
+
+==============================================================================
+6. FINAL DATASET
+==============================================================================
+Raw rows: 12,530,806
+Duplicate rows removed: 965,819
+Invalid rows removed: 0
+Final cleaned rows: 11,564,987
+
+Unique users: 7,176
+Unique videos: 10,728
+Unique user-video pairs: 10,300,969
+
+Final dtypes:
+  user_id             : int32
+  video_id            : int32
+  play_duration       : int32
+  video_duration      : int32
+  time                : string
+  date                : int32
+  timestamp           : float64
+  watch_ratio         : float64
+
+==============================================================================
+7. OUTPUT FILES
+==============================================================================
+Cleaned dataset: C:\Users\aanya\OneDrive\Desktop\ReelSense-AI\data\processed\big_matrix_cleaned.parquet
+Cleaned dataset size: 347.57 MiB
+
+Watch ratio flagged dataset: C:\Users\aanya\OneDrive\Desktop\ReelSense-AI\data\processed\watch_ratio_gt10_flagged.parquet
+Flagged dataset size: 1.32 MiB
+Flagged rows: 30,702
+
+Cleaning report: C:\Users\aanya\OneDrive\Desktop\ReelSense-AI\reports\data_cleaning_report.txt
+
+==============================================================================
+8. ROW ACCOUNTING
+==============================================================================
+Raw rows:                              12,530,806
+Less exact duplicates:                    965,819
+Less invalid rows:                              0
+Expected final rows:                   11,564,987
+Actual final rows:                     11,564,987
+Row accounting check: PASSED
+
+==============================================================================
+9. EXECUTION
+==============================================================================
+Total execution time: 57.25 seconds
+Status: SUCCESS

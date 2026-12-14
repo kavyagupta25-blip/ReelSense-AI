@@ -15,3 +15,4 @@ streamlit
 xgboost
 joblib
 pytest
+pyarrow

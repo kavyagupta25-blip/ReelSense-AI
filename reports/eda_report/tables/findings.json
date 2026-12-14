@@ -1,0 +1,1521 @@
+{
+  "_errors": {},
+  "overview": {
+    "input_path": "C:\\Users\\aanya\\OneDrive\\Desktop\\ReelSense-AI\\data\\processed\\big_matrix_cleaned.parquet",
+    "file_size_mb": 347.5744276046753,
+    "rows": 11564987,
+    "n_users": 7176,
+    "n_videos": 10728,
+    "columns_loaded": [
+      "user_id",
+      "video_id",
+      "play_duration",
+      "video_duration",
+      "date",
+      "timestamp",
+      "watch_ratio"
+    ],
+    "memory_mb": 397.0524444580078,
+    "null_counts": {
+      "user_id": 0,
+      "video_id": 0,
+      "play_duration": 0,
+      "video_duration": 0,
+      "date": 0,
+      "timestamp": 0,
+      "watch_ratio": 0
+    }
+  },
+  "users": {
+    "n_users": 7176,
+    "total_interactions": 11564987,
+    "interactions_per_user": {
+      "count": 7176,
+      "mean": 1611.6202619843925,
+      "std": 908.1468393611574,
+      "min": 94.0,
+      "p1": 248.0,
+      "p5": 310.75,
+      "p25": 821.75,
+      "median": 1723.0,
+      "p75": 2256.0,
+      "p95": 2987.25,
+      "p99": 3651.75,
+      "max": 15283.0,
+      "skew": 0.684482732754115
+    },
+    "unique_videos_per_user": {
+      "count": 7176,
+      "mean": 1435.4750557413602,
+      "std": 751.2664594111957,
+      "min": 80.0,
+      "p1": 237.0,
+      "p5": 297.0,
+      "p25": 730.75,
+      "median": 1571.0,
+      "p75": 2046.0,
+      "p95": 2530.0,
+      "p99": 2851.25,
+      "max": 3387.0,
+      "skew": -0.1393051779668558
+    },
+    "avg_play_duration_per_user": {
+      "count": 7176,
+      "mean": 9142.320415691345,
+      "std": 2233.110218136265,
+      "min": 1369.8758751554014,
+      "p1": 5254.376190436398,
+      "p5": 6321.299975134896,
+      "p25": 7613.5478840398255,
+      "median": 8750.892927418128,
+      "p75": 10260.296688683553,
+      "p95": 13256.613880490417,
+      "p99": 16451.688181073696,
+      "max": 22584.91307106599,
+      "skew": 1.1828940884043566
+    },
+    "avg_watch_ratio_per_user": {
+      "count": 7176,
+      "mean": 0.9587132561594436,
+      "std": 0.21287035296134968,
+      "min": 0.1275094729025944,
+      "p1": 0.5395061434460202,
+      "p5": 0.6674527557614554,
+      "p25": 0.8169173050622697,
+      "median": 0.931630046424422,
+      "p75": 1.0710641788486375,
+      "p95": 1.3341492498763274,
+      "p99": 1.6173354990875173,
+      "max": 2.2915687620320737,
+      "skew": 0.9881159641911165
+    },
+    "repeat_rate_per_user": {
+      "count": 7176,
+      "mean": 0.09095875060161075,
+      "std": 0.0666323654193219,
+      "min": 0.0,
+      "p1": 0.010178313749742322,
+      "p5": 0.020895522388059702,
+      "p25": 0.0504569819323684,
+      "median": 0.07765812284509926,
+      "p75": 0.11230235271017891,
+      "p95": 0.20523804798363396,
+      "p99": 0.36377689933725627,
+      "max": 0.9340443630177321,
+      "skew": 2.919403117594725
+    },
+    "users_with_repeat_interactions_pct": 99.90245261984393,
+    "repeat_interactions_definition": "Interaction events beyond the first event for each distinct video watched by a user; not the percentage of videos a user revisited.",
+    "gini_user_activity": 0.31498223478587073,
+    "top_1pct_users_share": 0.027531894328977628,
+    "top_10pct_users_share": 0.19487363020814463,
+    "activity_levels": {
+      "median": 1723.0,
+      "low_threshold": 861.5,
+      "high_threshold": 3446.0,
+      "low_factor": 0.5,
+      "high_factor": 2.0,
+      "table": [
+        {
+          "activity_level": "low",
+          "n_users": 1875,
+          "interactions": 836479,
+          "avg_watch_ratio": 0.9741042802706451,
+          "avg_interactions": 446.12213333333335,
+          "pct_users": 26.12876254180602,
+          "pct_interactions": 7.232857244024572
+        },
+        {
+          "activity_level": "medium",
+          "n_users": 5191,
+          "interactions": 10275124,
+          "avg_watch_ratio": 0.9569478921407786,
+          "avg_interactions": 1979.4112887690233,
+          "pct_users": 72.33835005574136,
+          "pct_interactions": 88.84682706517526
+        },
+        {
+          "activity_level": "high",
+          "n_users": 110,
+          "interactions": 453384,
+          "avg_watch_ratio": 0.7796753871811454,
+          "avg_interactions": 4121.672727272728,
+          "pct_users": 1.5328874024526198,
+          "pct_interactions": 3.9203156908001713
+        }
+      ]
+    },
+    "spearman_activity_vs_avg_watch_ratio": -0.09920297763311595,
+    "top_users": [
+      {
+        "user_id": 3133,
+        "n_interactions": 15283,
+        "n_unique_videos": 1008,
+        "repeat_rate": 0.9340443630177321,
+        "avg_play_duration": 1369.8758751554014,
+        "avg_watch_ratio": 0.1275094729025944
+      },
+      {
+        "user_id": 4247,
+        "n_interactions": 8478,
+        "n_unique_videos": 1938,
+        "repeat_rate": 0.7714083510261854,
+        "avg_play_duration": 11183.55319650861,
+        "avg_watch_ratio": 1.0987875981984296
+      },
+      {
+        "user_id": 1092,
+        "n_interactions": 5675,
+        "n_unique_videos": 1526,
+        "repeat_rate": 0.7311013215859031,
+        "avg_play_duration": 2913.5286343612333,
+        "avg_watch_ratio": 0.2797704293845256
+      },
+      {
+        "user_id": 4117,
+        "n_interactions": 5663,
+        "n_unique_videos": 1994,
+        "repeat_rate": 0.6478898110542115,
+        "avg_play_duration": 3802.080522691153,
+        "avg_watch_ratio": 0.44248163658338246
+      },
+      {
+        "user_id": 3655,
+        "n_interactions": 5440,
+        "n_unique_videos": 1895,
+        "repeat_rate": 0.6516544117647058,
+        "avg_play_duration": 5390.505882352942,
+        "avg_watch_ratio": 0.5549523445301996
+      },
+      {
+        "user_id": 3287,
+        "n_interactions": 5433,
+        "n_unique_videos": 2475,
+        "repeat_rate": 0.5444505797901712,
+        "avg_play_duration": 15641.41781704399,
+        "avg_watch_ratio": 1.6170457439304573
+      },
+      {
+        "user_id": 3586,
+        "n_interactions": 5417,
+        "n_unique_videos": 2963,
+        "repeat_rate": 0.4530182757984124,
+        "avg_play_duration": 10203.947757061103,
+        "avg_watch_ratio": 1.0591476303731175
+      },
+      {
+        "user_id": 1657,
+        "n_interactions": 5284,
+        "n_unique_videos": 2274,
+        "repeat_rate": 0.5696442089326268,
+        "avg_play_duration": 3828.357494322483,
+        "avg_watch_ratio": 0.4146240263602812
+      },
+      {
+        "user_id": 6468,
+        "n_interactions": 5063,
+        "n_unique_videos": 2557,
+        "repeat_rate": 0.49496346039897293,
+        "avg_play_duration": 5670.080584633616,
+        "avg_watch_ratio": 0.6258154118245012
+      },
+      {
+        "user_id": 3650,
+        "n_interactions": 4956,
+        "n_unique_videos": 2566,
+        "repeat_rate": 0.48224374495560934,
+        "avg_play_duration": 6464.6184422921715,
+        "avg_watch_ratio": 0.637148913782613
+      }
+    ]
+  },
+  "videos": {
+    "n_videos": 10728,
+    "n_users": 7176,
+    "total_interactions": 11564987,
+    "interactions_per_video": {
+      "count": 10728,
+      "mean": 1078.018922445936,
+      "std": 1461.1363993263114,
+      "min": 1.0,
+      "p1": 1.0,
+      "p5": 3.0,
+      "p25": 36.0,
+      "median": 228.0,
+      "p75": 1971.0,
+      "p95": 4202.149999999996,
+      "p99": 5306.0,
+      "max": 24173.0,
+      "skew": 1.7026661424379952
+    },
+    "unique_viewers_per_video": {
+      "count": 10728,
+      "mean": 960.1947240865026,
+      "std": 1235.0838696318697,
+      "min": 1.0,
+      "p1": 1.0,
+      "p5": 2.0,
+      "p25": 34.0,
+      "median": 219.5,
+      "p75": 1862.25,
+      "p95": 3519.6499999999996,
+      "p99": 4446.189999999999,
+      "max": 5367.0,
+      "skew": 1.1774634642747193
+    },
+    "avg_play_duration_per_video": {
+      "count": 10728,
+      "mean": 11030.730617859586,
+      "std": 21044.42700727972,
+      "min": 353.0,
+      "p1": 5768.515333333334,
+      "p5": 6676.583004385965,
+      "p25": 7856.678302900107,
+      "median": 8708.55148809524,
+      "p75": 9846.677715918247,
+      "p95": 18419.474999999995,
+      "p99": 51261.80799999997,
+      "max": 952443.0,
+      "skew": 29.365375167073886
+    },
+    "avg_watch_ratio_per_video": {
+      "count": 10728,
+      "mean": 1.2032547046320725,
+      "std": 2.145709124304517,
+      "min": 0.05176845433187387,
+      "p1": 0.1464956422752268,
+      "p5": 0.3323613013931153,
+      "p25": 0.7588768707757962,
+      "median": 0.9967985911799825,
+      "p75": 1.35243439184176,
+      "p95": 2.3124844533038034,
+      "p99": 4.3610372071274055,
+      "max": 135.65631676399374,
+      "skew": 39.53535161456799
+    },
+    "total_vs_unique": {
+      "unique_user_video_pairs": 10300969,
+      "matrix_density_pct": 13.380639967760628,
+      "overall_repeat_share_pct": 10.929696678431199,
+      "pearson": 0.9828207721252935,
+      "spearman": 0.9989214510179099,
+      "mean_video_level_interactions_per_unique_viewer": 1.0934382498781499,
+      "overall_interactions_per_unique_user_video_pair": 1.1227086500308854,
+      "max_interactions_per_viewer_for_a_video": 70.0,
+      "pct_videos_without_repeat_views": 21.56040268456376
+    },
+    "min_interactions_for_ranking": 50,
+    "n_videos_ranked": 7611,
+    "videos_with_multiple_duration_values": 4034,
+    "top_by_interactions": [
+      {
+        "video_id": 8145,
+        "n_interactions": 24173,
+        "n_unique_viewers": 5175,
+        "interactions_per_viewer": 4.671111111111111,
+        "video_duration": 31434.0,
+        "avg_watch_ratio": 0.22894120610909605,
+        "median_watch_ratio": 0.1892536743653368
+      },
+      {
+        "video_id": 9485,
+        "n_interactions": 10362,
+        "n_unique_viewers": 3533,
+        "interactions_per_viewer": 2.9329181998301728,
+        "video_duration": 27267.0,
+        "avg_watch_ratio": 0.2674143983541568,
+        "median_watch_ratio": 0.1798511020647669
+      },
+      {
+        "video_id": 1037,
+        "n_interactions": 8772,
+        "n_unique_viewers": 5211,
+        "interactions_per_viewer": 1.6833621185952792,
+        "video_duration": 11095.0,
+        "avg_watch_ratio": 0.8900951900090973,
+        "median_watch_ratio": 0.6517350157728707
+      },
+      {
+        "video_id": 8716,
+        "n_interactions": 8567,
+        "n_unique_viewers": 3510,
+        "interactions_per_viewer": 2.4407407407407407,
+        "video_duration": 28734.0,
+        "avg_watch_ratio": 0.269573158609617,
+        "median_watch_ratio": 0.1954827034175541
+      },
+      {
+        "video_id": 4500,
+        "n_interactions": 7836,
+        "n_unique_viewers": 4789,
+        "interactions_per_viewer": 1.6362497389851745,
+        "video_duration": 11818.0,
+        "avg_watch_ratio": 0.8758028059772757,
+        "median_watch_ratio": 0.6211786387326428
+      },
+      {
+        "video_id": 6938,
+        "n_interactions": 7309,
+        "n_unique_viewers": 1748,
+        "interactions_per_viewer": 4.181350114416476,
+        "video_duration": 39893.0,
+        "avg_watch_ratio": 0.18841363158420313,
+        "median_watch_ratio": 0.1506028626576091
+      },
+      {
+        "video_id": 9059,
+        "n_interactions": 7103,
+        "n_unique_viewers": 4780,
+        "interactions_per_viewer": 1.4859832635983263,
+        "video_duration": 9855.0,
+        "avg_watch_ratio": 1.0010956342218829,
+        "median_watch_ratio": 0.7201420598680872
+      },
+      {
+        "video_id": 9758,
+        "n_interactions": 6943,
+        "n_unique_viewers": 4948,
+        "interactions_per_viewer": 1.4031932093775263,
+        "video_duration": 5952.0,
+        "avg_watch_ratio": 1.6040443912333766,
+        "median_watch_ratio": 1.2273185483870968
+      },
+      {
+        "video_id": 430,
+        "n_interactions": 6827,
+        "n_unique_viewers": 4862,
+        "interactions_per_viewer": 1.4041546688605513,
+        "video_duration": 10367.0,
+        "avg_watch_ratio": 1.014306982942362,
+        "median_watch_ratio": 0.7222918877206521
+      },
+      {
+        "video_id": 10174,
+        "n_interactions": 6818,
+        "n_unique_viewers": 4841,
+        "interactions_per_viewer": 1.4083866969634373,
+        "video_duration": 59434.0,
+        "avg_watch_ratio": 0.19040103971706182,
+        "median_watch_ratio": 0.12527341252481738
+      }
+    ],
+    "top_by_unique_viewers": [
+      {
+        "video_id": 5066,
+        "n_unique_viewers": 5367,
+        "n_interactions": 6183,
+        "video_duration": 15655.0,
+        "avg_watch_ratio": 0.7045402376112049
+      },
+      {
+        "video_id": 10069,
+        "n_unique_viewers": 5255,
+        "n_interactions": 6457,
+        "video_duration": 7550.0,
+        "avg_watch_ratio": 1.1572327491521923
+      },
+      {
+        "video_id": 1037,
+        "n_unique_viewers": 5211,
+        "n_interactions": 8772,
+        "video_duration": 11095.0,
+        "avg_watch_ratio": 0.8900951900090973
+      },
+      {
+        "video_id": 8145,
+        "n_unique_viewers": 5175,
+        "n_interactions": 24173,
+        "video_duration": 31434.0,
+        "avg_watch_ratio": 0.22894120610909605
+      },
+      {
+        "video_id": 1507,
+        "n_unique_viewers": 5168,
+        "n_interactions": 5542,
+        "video_duration": 9195.0,
+        "avg_watch_ratio": 1.046399361499443
+      },
+      {
+        "video_id": 951,
+        "n_unique_viewers": 5127,
+        "n_interactions": 6419,
+        "video_duration": 10300.0,
+        "avg_watch_ratio": 0.9292552903470733
+      },
+      {
+        "video_id": 8769,
+        "n_unique_viewers": 5112,
+        "n_interactions": 6767,
+        "video_duration": 7067.0,
+        "avg_watch_ratio": 1.3480858306765058
+      },
+      {
+        "video_id": 8770,
+        "n_unique_viewers": 5035,
+        "n_interactions": 5699,
+        "video_duration": 8600.0,
+        "avg_watch_ratio": 1.131360683432834
+      },
+      {
+        "video_id": 1623,
+        "n_unique_viewers": 5031,
+        "n_interactions": 5221,
+        "video_duration": 7291.0,
+        "avg_watch_ratio": 1.246909342396107
+      },
+      {
+        "video_id": 5274,
+        "n_unique_viewers": 4991,
+        "n_interactions": 5842,
+        "video_duration": 6200.0,
+        "avg_watch_ratio": 1.5177032280151517
+      }
+    ],
+    "top_by_engagement": [
+      {
+        "video_id": 9178,
+        "avg_watch_ratio": 4.484676509427912,
+        "median_watch_ratio": 2.401349614395887,
+        "n_interactions": 119,
+        "n_unique_viewers": 111,
+        "video_duration": 3112.0
+      },
+      {
+        "video_id": 1980,
+        "avg_watch_ratio": 4.149166466333669,
+        "median_watch_ratio": 1.6453215567209496,
+        "n_interactions": 93,
+        "n_unique_viewers": 93,
+        "video_duration": 3623.0
+      },
+      {
+        "video_id": 8448,
+        "avg_watch_ratio": 3.383327519379845,
+        "median_watch_ratio": 1.45525,
+        "n_interactions": 129,
+        "n_unique_viewers": 124,
+        "video_duration": 4000.0
+      },
+      {
+        "video_id": 5396,
+        "avg_watch_ratio": 3.270323018729587,
+        "median_watch_ratio": 2.060737852429514,
+        "n_interactions": 144,
+        "n_unique_viewers": 142,
+        "video_duration": 3334.0
+      },
+      {
+        "video_id": 5056,
+        "avg_watch_ratio": 3.0731850519837702,
+        "median_watch_ratio": 1.669767441860465,
+        "n_interactions": 131,
+        "n_unique_viewers": 129,
+        "video_duration": 4321.0
+      },
+      {
+        "video_id": 7523,
+        "avg_watch_ratio": 2.9860796715490454,
+        "median_watch_ratio": 2.6501331557922767,
+        "n_interactions": 60,
+        "n_unique_viewers": 60,
+        "video_duration": 3004.0
+      },
+      {
+        "video_id": 2727,
+        "avg_watch_ratio": 2.9806672886861567,
+        "median_watch_ratio": 1.5609579100145137,
+        "n_interactions": 140,
+        "n_unique_viewers": 139,
+        "video_duration": 4134.0
+      },
+      {
+        "video_id": 6550,
+        "avg_watch_ratio": 2.9703948374182727,
+        "median_watch_ratio": 2.6228384991843394,
+        "n_interactions": 117,
+        "n_unique_viewers": 113,
+        "video_duration": 3065.0
+      },
+      {
+        "video_id": 7869,
+        "avg_watch_ratio": 2.9267230584575596,
+        "median_watch_ratio": 2.48876953125,
+        "n_interactions": 66,
+        "n_unique_viewers": 61,
+        "video_duration": 3072.0
+      },
+      {
+        "video_id": 1558,
+        "avg_watch_ratio": 2.8701623786196118,
+        "median_watch_ratio": 2.2147308781869692,
+        "n_interactions": 362,
+        "n_unique_viewers": 351,
+        "video_duration": 3530.0
+      }
+    ]
+  },
+  "long_tail": {
+    "n_videos": 10728,
+    "total_interactions": 11564987,
+    "top_share_pct": {
+      "1": 5.718804526109714,
+      "5": 22.967098882169086,
+      "10": 40.53137284114543,
+      "20": 66.14170858990157
+    },
+    "videos_for_share": {
+      "50": {
+        "n_videos": 1426,
+        "pct_videos": 13.292319164802386
+      },
+      "80": {
+        "n_videos": 2920,
+        "pct_videos": 27.218493661446683
+      },
+      "90": {
+        "n_videos": 3712,
+        "pct_videos": 34.60104399701715
+      }
+    },
+    "few_interactions": {
+      "mean_interactions": 1078.018922445936,
+      "median_interactions": 228.0,
+      "pct_videos_below_10pct_of_mean": 39.848993288590606,
+      "pct_videos_below_50pct_of_median": 40.56674123788218,
+      "pct_videos_below_mean": 65.57606263982103,
+      "interactions_share_of_least_popular_half_pct": 2.695852576401514
+    },
+    "segments": [
+      {
+        "segment": "head (first 50% of interactions)",
+        "n_videos": 1426,
+        "pct_videos": 13.292319164802386,
+        "pct_interactions": 50.022996134798944,
+        "mean_interactions": 4056.9095371669005
+      },
+      {
+        "segment": "mid (next 30%)",
+        "n_videos": 1494,
+        "pct_videos": 13.926174496644295,
+        "pct_interactions": 29.97911714038243,
+        "mean_interactions": 2320.670013386881
+      },
+      {
+        "segment": "tail (last 20%)",
+        "n_videos": 7808,
+        "pct_videos": 72.78150633855331,
+        "pct_interactions": 19.997886724818628,
+        "mean_interactions": 296.2029969262295
+      }
+    ],
+    "gini": 0.6696739033340495,
+    "coefficient_of_variation": 1.355327135840915,
+    "normalized_entropy": 0.9109634612189855,
+    "max_to_median_ratio": 106.0219298245614
+  },
+  "watch": {
+    "n_rows": 11564987,
+    "stats": {
+      "watch_ratio": {
+        "count": 11564987,
+        "mean": 0.9465882226377008,
+        "std": 1.6788015384247654,
+        "min": 0.0,
+        "p1": 0.0,
+        "p5": 0.054672897801935134,
+        "p25": 0.3165310865775712,
+        "median": 0.7254138266796495,
+        "p75": 1.1799197737188414,
+        "p95": 2.337859172718661,
+        "p99": 4.795758874458926,
+        "max": 573.4571428571429,
+        "skew": 34.023318860006796
+      },
+      "play_duration": {
+        "count": 11564987,
+        "mean": 9020.179579190188,
+        "std": 15455.833667720033,
+        "min": 0.0,
+        "p1": 0.0,
+        "p5": 955.0,
+        "p25": 4213.0,
+        "median": 7271.0,
+        "p75": 10344.0,
+        "p95": 20505.699999999255,
+        "p99": 47315.0,
+        "max": 999639.0,
+        "skew": 24.13225791446924
+      },
+      "video_duration": {
+        "count": 11564987,
+        "mean": 14555.449403272136,
+        "std": 19809.414344862165,
+        "min": 140.0,
+        "p1": 3800.0,
+        "p5": 5388.0,
+        "p25": 7400.0,
+        "median": 9634.0,
+        "p75": 12117.0,
+        "p95": 45604.0,
+        "p99": 131690.0,
+        "max": 315072.0,
+        "skew": 5.730687679591834
+      }
+    },
+    "categories": {
+      "tolerance": 0.01,
+      "below_1": 7574693,
+      "near_1": 128924,
+      "above_1": 3861370,
+      "exactly_1": 735,
+      "zero": 221968,
+      "pct_below_1": 65.49677055408709,
+      "pct_near_1": 1.1147785985405776,
+      "pct_above_1": 33.38845084737233,
+      "pct_strictly_above_1": 33.93688207345153
+    },
+    "extreme": {
+      "thresholds": {
+        "2": {
+          "count": 868117,
+          "pct": 7.506424347904585
+        },
+        "5": {
+          "count": 106505,
+          "pct": 0.92092624055695
+        },
+        "10": {
+          "count": 30702,
+          "pct": 0.26547370956837224
+        },
+        "100": {
+          "count": 319,
+          "pct": 0.0027583256254416887
+        }
+      },
+      "profile": {
+        "threshold": 10,
+        "rows": 30702,
+        "users": 4571,
+        "videos": 5096,
+        "median_video_duration": 8267.0,
+        "overall_median_video_duration": 9634.0,
+        "median_play_duration": 134036.0,
+        "overall_median_play_duration": 7271.0,
+        "pct_with_video_duration_in_bottom_10pct": 17.474431633118364,
+        "top10_videos_share_of_extremes_pct": 2.038955116930493,
+        "top10_users_share_of_extremes_pct": 2.387466614552798
+      }
+    },
+    "play_vs_video": {
+      "sample_size": 500000,
+      "pearson": 0.02723233228443592,
+      "spearman": -0.01257020516387055,
+      "share_play_exceeds_video_pct": 33.93688207345153,
+      "share_play_below_half_video_pct": 35.78540122872598
+    }
+  },
+  "engagement": {
+    "video_duration_vs_watch_ratio": {
+      "spearman_sample": -0.5108973420654653,
+      "sample_size": 500000,
+      "quantile_bins_requested": 10,
+      "quantile_bins_actual": 10,
+      "table": [
+        {
+          "bin": 0,
+          "count": 1178660,
+          "mean": 1.630040454900909,
+          "median": 1.4031080322037073,
+          "q25": 0.8822810767170213,
+          "q75": 1.9741857249038748,
+          "x_low": 140.0,
+          "x_high": 6067.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 1,
+          "count": 1141580,
+          "mean": 1.31608364010574,
+          "median": 1.1146920865486458,
+          "q25": 0.6746401763855681,
+          "q75": 1.5681437490482717,
+          "x_low": 6067.0,
+          "x_high": 7008.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 2,
+          "count": 1152729,
+          "mean": 1.1787166842527803,
+          "median": 0.9980737125979195,
+          "q25": 0.612139052425007,
+          "q75": 1.3895692858125774,
+          "x_low": 7008.0,
+          "x_high": 7867.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 3,
+          "count": 1154085,
+          "mean": 1.0623375113116293,
+          "median": 0.899398008798333,
+          "q25": 0.5457153548708994,
+          "q75": 1.2441273048749684,
+          "x_low": 7867.0,
+          "x_high": 8767.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 4,
+          "count": 1169968,
+          "mean": 0.9793473035651997,
+          "median": 0.809010989010989,
+          "q25": 0.4762390835885222,
+          "q75": 1.1351329473024023,
+          "x_low": 8767.0,
+          "x_high": 9634.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 5,
+          "count": 1144391,
+          "mean": 0.8987693849335971,
+          "median": 0.7374250584290214,
+          "q25": 0.4333300866854972,
+          "q75": 1.05155207683717,
+          "x_low": 9634.0,
+          "x_high": 10500.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 6,
+          "count": 1223019,
+          "mean": 0.8342209171123082,
+          "median": 0.6643369852663392,
+          "q25": 0.3760374691828487,
+          "q75": 0.973450504282399,
+          "x_low": 10500.0,
+          "x_high": 11534.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 7,
+          "count": 1088819,
+          "mean": 0.7573486379451718,
+          "median": 0.5883317511003711,
+          "q25": 0.32663769218394045,
+          "q75": 0.8769015466273349,
+          "x_low": 11534.0,
+          "x_high": 13500.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 8,
+          "count": 1156246,
+          "mean": 0.5757973320051374,
+          "median": 0.4215025719046584,
+          "q25": 0.21790275722244623,
+          "q75": 0.6402248565947266,
+          "x_low": 13500.0,
+          "x_high": 24100.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 9,
+          "count": 1155490,
+          "mean": 0.21967993804469715,
+          "median": 0.1347419710378377,
+          "q25": 0.059077830848381696,
+          "q75": 0.2506238313218411,
+          "x_low": 24100.0,
+          "x_high": 315072.0,
+          "n_bins_actual": 10
+        }
+      ]
+    },
+    "play_duration_vs_watch_ratio": {
+      "spearman_sample": 0.8064022164639107,
+      "quantile_bins_requested": 10,
+      "quantile_bins_actual": 10,
+      "table": [
+        {
+          "bin": 0,
+          "count": 1156698,
+          "mean": 0.08660167274274781,
+          "median": 0.07942228988095154,
+          "q25": 0.0188422319351993,
+          "q75": 0.13368580069050884,
+          "x_low": 0.0,
+          "x_high": 1722.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 1,
+          "count": 1156845,
+          "mean": 0.25063846689440383,
+          "median": 0.2402380066939382,
+          "q25": 0.1715240393540003,
+          "q75": 0.3189772727272727,
+          "x_low": 1722.0,
+          "x_high": 3311.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 2,
+          "count": 1156332,
+          "mean": 0.448439568613562,
+          "median": 0.4325257841573631,
+          "q25": 0.32281431678504,
+          "q75": 0.5661688373607904,
+          "x_low": 3311.0,
+          "x_high": 5001.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 3,
+          "count": 1156135,
+          "mean": 0.6234651972392288,
+          "median": 0.5993653312177707,
+          "q25": 0.4673685969750146,
+          "q75": 0.7806547804295376,
+          "x_low": 5001.0,
+          "x_high": 6293.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 4,
+          "count": 1157143,
+          "mean": 0.7555535017918015,
+          "median": 0.7240300375469336,
+          "q25": 0.5709247946393424,
+          "q75": 0.9468457706634252,
+          "x_low": 6293.0,
+          "x_high": 7271.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 5,
+          "count": 1156131,
+          "mean": 0.8696759602949337,
+          "median": 0.8398863636363636,
+          "q25": 0.6572256728778468,
+          "q75": 1.088235294117647,
+          "x_low": 7271.0,
+          "x_high": 8375.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 6,
+          "count": 1156236,
+          "mean": 0.9954339891715231,
+          "median": 0.9639607701207119,
+          "q25": 0.7603141722768859,
+          "q75": 1.231780821917808,
+          "x_low": 8375.0,
+          "x_high": 9684.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 7,
+          "count": 1156574,
+          "mean": 1.147518791034447,
+          "median": 1.1032455049191452,
+          "q25": 0.8912466727226636,
+          "q75": 1.41983637146548,
+          "x_low": 9684.0,
+          "x_high": 11278.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 8,
+          "count": 1156430,
+          "mean": 1.37167349331506,
+          "median": 1.3281079079986544,
+          "q25": 1.0601402006689318,
+          "q75": 1.7040854677406094,
+          "x_low": 11278.0,
+          "x_high": 14764.0,
+          "n_bins_actual": 10
+        },
+        {
+          "bin": 9,
+          "count": 1156463,
+          "mean": 2.917230830407621,
+          "median": 2.096391860709041,
+          "q25": 1.4769878112861008,
+          "q75": 3.031134290196765,
+          "x_low": 14764.0,
+          "x_high": 999639.0,
+          "n_bins_actual": 10
+        }
+      ]
+    },
+    "popularity_vs_engagement": {
+      "spearman_interactions_vs_avg_watch_ratio": -0.29633805783447514,
+      "spearman_unique_viewers_vs_avg_watch_ratio": -0.29064456779416686,
+      "spearman_interactions_vs_adj_engagement": -0.18607638219455108,
+      "spearman_interactions_vs_smoothed_adj_engagement": -0.09348525287529014,
+      "spearman_video_duration_vs_avg_watch_ratio": -0.8167346791264676,
+      "quartile_table": [
+        {
+          "popularity_quartile": "Q1 (least popular)",
+          "n_videos": 2682,
+          "mean_interactions": 12.970917225950783,
+          "mean_avg_watch_ratio": 1.8297835916702794,
+          "median_avg_watch_ratio": 1.3370559717973711,
+          "mean_adj_engagement": 1.8997028992502465,
+          "mean_smoothed_adj_engagement": 1.056213829641785,
+          "mean_video_duration": 11136.230425055928
+        },
+        {
+          "popularity_quartile": "Q2",
+          "n_videos": 2682,
+          "mean_interactions": 103.27628635346755,
+          "mean_avg_watch_ratio": 1.0824689381018178,
+          "median_avg_watch_ratio": 0.9671788267382753,
+          "mean_adj_engagement": 1.0161725582544916,
+          "mean_smoothed_adj_engagement": 1.0049831689009385,
+          "mean_video_duration": 11370.455630126771
+        },
+        {
+          "popularity_quartile": "Q3",
+          "n_videos": 2682,
+          "mean_interactions": 913.9604772557793,
+          "mean_avg_watch_ratio": 0.953180199204404,
+          "median_avg_watch_ratio": 0.8909546044782093,
+          "mean_adj_engagement": 0.9686284567825044,
+          "mean_smoothed_adj_engagement": 0.9707852623798336,
+          "mean_video_duration": 13662.196495152872
+        },
+        {
+          "popularity_quartile": "Q4 (most popular)",
+          "n_videos": 2682,
+          "mean_interactions": 3281.868008948546,
+          "mean_avg_watch_ratio": 0.9475860895517882,
+          "median_avg_watch_ratio": 0.9425278326562092,
+          "mean_adj_engagement": 0.9916291233260094,
+          "mean_smoothed_adj_engagement": 0.9918343628111345,
+          "mean_video_duration": 14341.913497390007
+        }
+      ],
+      "thresholds": {
+        "eligible_min_interactions": 50,
+        "popular_min_interactions_p75_eligible": 2499.0,
+        "unpopular_max_interactions_p25_eligible": 177.0,
+        "low_engagement_max_smoothed_adjusted_p25": 0.9152028414378557,
+        "high_engagement_min_smoothed_adjusted_p75": 1.0591792959171689,
+        "shrinkage_prior_strength": 50,
+        "prior_mean_adjusted_engagement": 1.0,
+        "prior_method": "Fixed neutral baseline of 1.0",
+        "eligible_video_count": 7611,
+        "duration_bins_requested": 10,
+        "duration_bins_actual": 10,
+        "duration_adjustment_note": "Exploratory heuristic: each video's mean watch ratio is divided by the median video-level mean within its duration quantile group; this is not a causal or Bayesian estimate."
+      },
+      "n_high_interactions_low_engagement": 313,
+      "n_low_views_high_engagement": 429,
+      "examples_high_interactions_low_engagement": [
+        {
+          "video_id": 8145,
+          "n_interactions": 24173,
+          "n_unique_viewers": 5175,
+          "avg_watch_ratio": 0.22894120610909605,
+          "median_watch_ratio": 0.1892536743653368,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 0.6866195034113343,
+          "smoothed_adj_engagement": 0.6872663689865907,
+          "video_duration": 31434.0
+        },
+        {
+          "video_id": 9485,
+          "n_interactions": 10362,
+          "n_unique_viewers": 3533,
+          "avg_watch_ratio": 0.2674143983541568,
+          "median_watch_ratio": 0.1798511020647669,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 0.8020047789714024,
+          "smoothed_adj_engagement": 0.8029555819920929,
+          "video_duration": 27267.0
+        },
+        {
+          "video_id": 8716,
+          "n_interactions": 8567,
+          "n_unique_viewers": 3510,
+          "avg_watch_ratio": 0.269573158609617,
+          "median_watch_ratio": 0.1954827034175541,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 0.8084791350726012,
+          "smoothed_adj_engagement": 0.8095904317241469,
+          "video_duration": 28734.0
+        },
+        {
+          "video_id": 6938,
+          "n_interactions": 7309,
+          "n_unique_viewers": 1748,
+          "avg_watch_ratio": 0.18841363158420313,
+          "median_watch_ratio": 0.1506028626576091,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 0.5650729126176806,
+          "smoothed_adj_engagement": 0.5680279818348454,
+          "video_duration": 39893.0
+        },
+        {
+          "video_id": 10174,
+          "n_interactions": 6818,
+          "n_unique_viewers": 4841,
+          "avg_watch_ratio": 0.19040103971706182,
+          "median_watch_ratio": 0.12527341252481738,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 0.5710333651218437,
+          "smoothed_adj_engagement": 0.5741563021841483,
+          "video_duration": 59434.0
+        }
+      ],
+      "examples_low_views_high_engagement": [
+        {
+          "video_id": 6959,
+          "n_interactions": 66,
+          "n_unique_viewers": 56,
+          "avg_watch_ratio": 2.1241017703920932,
+          "median_watch_ratio": 0.26965949820788526,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 6.370411546127561,
+          "smoothed_adj_engagement": 4.055578983141543,
+          "video_duration": 27900.0
+        },
+        {
+          "video_id": 7136,
+          "n_interactions": 57,
+          "n_unique_viewers": 52,
+          "avg_watch_ratio": 1.1080872191405304,
+          "median_watch_ratio": 0.3594417403397238,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 3.3232737307243907,
+          "smoothed_adj_engagement": 2.2376318004793485,
+          "video_duration": 20134.0
+        },
+        {
+          "video_id": 9338,
+          "n_interactions": 93,
+          "n_unique_viewers": 89,
+          "avg_watch_ratio": 2.1201966850460154,
+          "median_watch_ratio": 0.692474611578856,
+          "duration_reference": 0.8258432716783819,
+          "adj_engagement": 2.5673112051116997,
+          "smoothed_adj_engagement": 2.019300294233483,
+          "video_duration": 11521.0
+        },
+        {
+          "video_id": 3,
+          "n_interactions": 77,
+          "n_unique_viewers": 75,
+          "avg_watch_ratio": 0.8620285460875138,
+          "median_watch_ratio": 0.3395366828555465,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 2.585317087737169,
+          "smoothed_adj_engagement": 1.961176502013874,
+          "video_duration": 23267.0
+        },
+        {
+          "video_id": 5800,
+          "n_interactions": 144,
+          "n_unique_viewers": 131,
+          "avg_watch_ratio": 0.7570146745683572,
+          "median_watch_ratio": 0.41969522050334795,
+          "duration_reference": 0.33343242505004095,
+          "adj_engagement": 2.270369099390216,
+          "smoothed_adj_engagement": 1.9429543830525315,
+          "video_duration": 21655.0
+        }
+      ]
+    }
+  },
+  "repeat": {
+    "unique_pairs": 10300969,
+    "total_interactions": 11564987,
+    "repeat_interactions": 1264018,
+    "repeat_share_pct": 10.929696678431199,
+    "single_view_pairs": 9253139,
+    "repeated_pairs": 1047830,
+    "pct_pairs_viewed_once": 89.82785017603683,
+    "pct_pairs_viewed_more_than_once": 10.172149823963164,
+    "pct_interactions_from_single_view_pairs": 80.00993861904038,
+    "pct_interactions_from_repeated_pairs": 19.990061380959617,
+    "mean_views_per_pair": 1.1227086500308854,
+    "max_views_per_pair": 1787,
+    "adjacent_same_pair_timestamp_ties": 2186,
+    "occurrence_order_note": "When multiple events for the same user-video pair share an identical timestamp, their within-timestamp order is unknowable. Occurrence numbers for tied rows are therefore deterministic only, not evidence of true first/second view order.",
+    "distribution": [
+      {
+        "views_of_same_video": "1",
+        "pairs": 9253139,
+        "pct_of_pairs": 89.82785017603683,
+        "interactions": 9253139,
+        "pct_of_interactions": 80.00993861904038
+      },
+      {
+        "views_of_same_video": "2",
+        "pairs": 943438,
+        "pct_of_pairs": 9.1587306009755,
+        "interactions": 1886876,
+        "pct_of_interactions": 16.31541825338844
+      },
+      {
+        "views_of_same_video": "3",
+        "pairs": 71242,
+        "pct_of_pairs": 0.6916048383409367,
+        "interactions": 213726,
+        "pct_of_interactions": 1.8480435818907535
+      },
+      {
+        "views_of_same_video": "4",
+        "pairs": 16440,
+        "pct_of_pairs": 0.15959663600579713,
+        "interactions": 65760,
+        "pct_of_interactions": 0.5686128311255343
+      },
+      {
+        "views_of_same_video": "5+",
+        "pairs": 16710,
+        "pct_of_pairs": 0.16221774864092883,
+        "interactions": 145486,
+        "pct_of_interactions": 1.2579867145548889
+      }
+    ],
+    "watch_ratio_by_view_number": [
+      {
+        "occurrence": 0,
+        "count": 10300969,
+        "mean": 0.9603665212079745,
+        "median": 0.7372108728684789,
+        "view_number": "1st"
+      },
+      {
+        "occurrence": 1,
+        "count": 1047830,
+        "mean": 0.8745759586915774,
+        "median": 0.6777940678921845,
+        "view_number": "2nd"
+      },
+      {
+        "occurrence": 2,
+        "count": 104392,
+        "mean": 0.7080278699450215,
+        "median": 0.4568463916574381,
+        "view_number": "3rd"
+      },
+      {
+        "occurrence": 3,
+        "count": 33150,
+        "mean": 0.5835180524533325,
+        "median": 0.26981807136154357,
+        "view_number": "4th"
+      },
+      {
+        "occurrence": 4,
+        "count": 78646,
+        "mean": 0.571061845777339,
+        "median": 0.1651976641547946,
+        "view_number": "5th+"
+      }
+    ],
+    "mean_watch_ratio_single_view_pairs": 0.9726537648898481,
+    "mean_watch_ratio_repeated_pairs": 0.8422612575563062,
+    "gap_between_repeat_views": {
+      "unit": "seconds",
+      "n_gaps": 1261832,
+      "n_tied_transitions_excluded": 2186,
+      "median": 1712090.892500043,
+      "p25": 182.43700003623962,
+      "p75": 2130560.9497499466,
+      "share_within_1h_pct": 26.740247513139625,
+      "share_within_1d_pct": 29.356126647604437,
+      "share_within_7d_pct": 39.66122273012572
+    }
+  },
+  "temporal": {
+    "formats": {
+      "timestamp": {
+        "dtype": "float64",
+        "unit": "seconds",
+        "divisor": 1.0,
+        "median_raw": 1596682505.169,
+        "min_raw": 1592872451.373,
+        "max_raw": 1599694332.427,
+        "fractional_share": 0.99901,
+        "finite_share": 1.0,
+        "all_values_finite": true,
+        "unit_validation": "full finite range falls within 2000-01-01..2100-01-01"
+      },
+      "date": {
+        "dtype": "int32",
+        "n_unique": 28,
+        "min": "20200705",
+        "max": "20200905",
+        "valid_yyyymmdd_share_of_unique_values": 1.0
+      },
+      "time": {
+        "available": true,
+        "dtype_in_parquet": "string",
+        "parse_success_share": 1.0,
+        "example_values": [
+          "2020-07-06 00:14:48.8",
+          "2020-07-06 03:59:50.267",
+          "2020-07-07 11:08:44.239"
+        ],
+        "median_offset_vs_utc_seconds": 28800.0,
+        "rounded_timezone_offset_seconds": 28800,
+        "offset_consistent_share_within_1_second": 1.0,
+        "timestamp_clock_validated": true,
+        "sampled_date_matches_time_share": 0.99869,
+        "sampled_date_matches_timestamp_local_share": 0.99869
+      },
+      "tz_offset_seconds": 28800,
+      "tz_note": "`time` agrees with Unix timestamp at UTC+8.00h (100.00% within 1 second).",
+      "date_matches_time_share": 0.99869,
+      "date_matches_timestamp_local_share": 0.99869,
+      "time_timestamp_consistency": 1.0,
+      "timestamp_clock_validated": true,
+      "date_source": "timestamp (converted; validated against time)",
+      "date_source_reason": "The full timestamp range has a plausible Unix unit and sampled time values agree with the timestamp at a stable timezone offset."
+    },
+    "span": {
+      "first_day": "2020-06-23",
+      "last_day": "2020-09-10",
+      "n_calendar_days": 80,
+      "n_days_with_data": 60,
+      "missing_days": [
+        "2020-07-14",
+        "2020-07-15",
+        "2020-07-16",
+        "2020-07-17",
+        "2020-07-18",
+        "2020-07-19",
+        "2020-07-20",
+        "2020-07-21",
+        "2020-07-22",
+        "2020-07-23",
+        "2020-07-28",
+        "2020-07-29",
+        "2020-08-12",
+        "2020-08-13",
+        "2020-08-14",
+        "2020-08-15",
+        "2020-08-16",
+        "2020-08-18",
+        "2020-08-20",
+        "2020-09-07"
+      ],
+      "n_missing_days": 20,
+      "canonical_clock": "timestamp (converted; validated against time)"
+    },
+    "daily": {
+      "mean": 192749.78333333333,
+      "median": 318.0,
+      "min": 1.0,
+      "max": 676341.0,
+      "cv": 1.2405191678721472,
+      "peak_days": [
+        {
+          "date": "2020-08-05",
+          "interactions": 676341
+        },
+        {
+          "date": "2020-08-06",
+          "interactions": 674503
+        },
+        {
+          "date": "2020-08-03",
+          "interactions": 672427
+        }
+      ],
+      "lowest_days": [
+        {
+          "date": "2020-06-23",
+          "interactions": 1
+        },
+        {
+          "date": "2020-06-24",
+          "interactions": 1
+        },
+        {
+          "date": "2020-07-24",
+          "interactions": 1
+        }
+      ],
+      "trend_slope_per_day": 1528.3613279873728,
+      "trend_pct_of_mean_per_day": 0.7929250562862056,
+      "first_7_observed_days_mean": 47.857142857142854,
+      "last_7_observed_days_mean": 81955.0,
+      "pct_change_first_to_last_7_observed_days": 171149.25373134328,
+      "first_half_mean": 138330.93333333332,
+      "second_half_mean": 247168.63333333333,
+      "pct_change_between_halves": 78.6792204587646,
+      "anomalous_days": [
+        {
+          "date": "2020-07-05",
+          "interactions": 188240
+        },
+        {
+          "date": "2020-07-06",
+          "interactions": 220784
+        },
+        {
+          "date": "2020-07-07",
+          "interactions": 258665
+        },
+        {
+          "date": "2020-07-08",
+          "interactions": 280352
+        },
+        {
+          "date": "2020-07-09",
+          "interactions": 306445
+        },
+        {
+          "date": "2020-07-10",
+          "interactions": 319459
+        },
+        {
+          "date": "2020-07-11",
+          "interactions": 303177
+        },
+        {
+          "date": "2020-07-12",
+          "interactions": 314523
+        },
+        {
+          "date": "2020-08-01",
+          "interactions": 642074
+        },
+        {
+          "date": "2020-08-02",
+          "interactions": 642328
+        }
+      ],
+      "n_anomalous_days": 28,
+      "max_abs_consecutive_calendar_day_change_pct": 130622.22222222222,
+      "trend_note": "First/last seven observed data days are compared, not necessarily calendar weeks. Half-period comparisons also split observed data days. Missing calendar dates are left missing and are not treated as zero activity; anomalous days may reflect collection coverage or ramp-up changes rather than user-behaviour changes."
+    },
+    "daily_active_users": {
+      "mean": 3143.4166666666665,
+      "min": 1.0,
+      "max": 7008.0,
+      "mean_interactions_per_active_user_per_day": 44.23052948836959
+    },
+    "weekday": [
+      {
+        "weekday": "Mon",
+        "mean_daily_interactions": 201263.66666666666,
+        "n_days": 9
+      },
+      {
+        "weekday": "Tue",
+        "mean_daily_interactions": 150443.25,
+        "n_days": 8
+      },
+      {
+        "weekday": "Wed",
+        "mean_daily_interactions": 153082.25,
+        "n_days": 8
+      },
+      {
+        "weekday": "Thu",
+        "mean_daily_interactions": 198076.375,
+        "n_days": 8
+      },
+      {
+        "weekday": "Fri",
+        "mean_daily_interactions": 165492.33333333334,
+        "n_days": 9
+      },
+      {
+        "weekday": "Sat",
+        "mean_daily_interactions": 239010.11111111112,
+        "n_days": 9
+      },
+      {
+        "weekday": "Sun",
+        "mean_daily_interactions": 233364.11111111112,
+        "n_days": 9
+      }
+    ],
+    "user_activity": {
+      "active_days_per_user": {
+        "count": 7176,
+        "mean": 26.282748049052397,
+        "std": 3.410770074766551,
+        "min": 5.0,
+        "p1": 13.0,
+        "p5": 18.0,
+        "p25": 26.0,
+        "median": 28.0,
+        "p75": 28.0,
+        "p95": 28.0,
+        "p99": 29.0,
+        "max": 38.0,
+        "skew": -2.3865746460306965
+      },
+      "share_users_active_over_half_of_days_pct": 0.09754738015607581,
+      "share_users_active_every_day_pct": 0.0,
+      "pct_users_first_seen_on_first_day": 0.013935340022296544,
+      "n_users": 7176,
+      "new_user_definition": "Users are first-seen within this dataset's observation window; this does not identify true platform registration or acquisition dates."
+    },
+    "hourly": {
+      "timezone_note": "UTC+8.00h (validated against the `time` column)",
+      "counts": [
+        360658,
+        383442,
+        366440,
+        352267,
+        377945,
+        443966,
+        521979,
+        592006,
+        632888,
+        666058,
+        686678,
+        656852,
+        630357,
+        601531,
+        573886,
+        559401,
+        519963,
+        474471,
+        437913,
+        426882,
+        415656,
+        365973,
+        292041,
+        225734
+      ],
+      "peak_hours": [
+        {
+          "hour": 10,
+          "share_pct": 5.937559635821467
+        },
+        {
+          "hour": 9,
+          "share_pct": 5.759262850879123
+        },
+        {
+          "hour": 11,
+          "share_pct": 5.679660513237066
+        }
+      ],
+      "peak_3h_window": "09:00-12:00",
+      "peak_3h_share_pct": 17.376482999937657,
+      "quietest_hour": 23,
+      "quietest_hour_share_pct": 1.951874221734966
+    }
+  },
+  "meta": {
+    "n_figures": 30,
+    "n_tables": 29,
+    "sample_size": 500000,
+    "seed": 42,
+    "runtime_s": 83.8070188999991
+  }
+}

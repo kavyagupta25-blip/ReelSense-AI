@@ -1,0 +1,166 @@
+==============================================================================
+REELSENSE AI - PHASE 3: EXPLORATORY DATA ANALYSIS REPORT
+Generated: 2026-12-14T12:44:25
+==============================================================================
+
+1. DATASET OVERVIEW
+------------------------------------------------------------------------------
+  Source file          : C:\Users\aanya\OneDrive\Desktop\ReelSense-AI\data\processed\big_matrix_cleaned.parquet (347.6 MiB, read-only)
+  Interactions (rows)  : 11,564,987
+  Unique users         : 7,176
+  Unique videos        : 10,728
+  Columns analysed     : user_id, video_id, play_duration, video_duration, date, timestamp, watch_ratio (+ `time`, inspected separately)
+  Missing values       : 0 across analysed columns
+  In-memory size       : 397.1 MiB
+  Distinct (user,video) pairs : 10,300,969 => interaction-matrix density 13.38% (computed from counts; no dense matrix was built)
+  Time span            : 2020-06-23 to 2020-09-10 (60 days with data of 80 calendar days)
+  Cleaning status      : Phase-2 output used as-is; no rows were removed, capped or modified in this phase.
+
+2. KEY NUMERICAL FINDINGS
+------------------------------------------------------------------------------
+  - Interactions per user: mean 1,611.6, median 1,723.0, range 94 - 15,283.
+  - Interactions per video: mean 1,078.0, median 228.0, range 1 - 24,173.
+  - watch_ratio: mean 0.9466, median 0.7254, max 573.46; 33.94% of interactions have watch_ratio > 1.
+  - play_duration (raw units): mean 9,020.2, median 7,271.0.
+  - Repeat views: 10.93% of interactions are a repeat of a (user, video) pair already seen; 10.17% of pairs were watched more than once.
+  - Popularity concentration: top 1% / 5% / 10% / 20% of videos generate 5.72% / 22.97% / 40.53% / 66.14% of interactions (Gini 0.670).
+  - Daily volume: active-day mean 192,750 interactions/day across 60 active days; calendar-day mean 144,562 across 80 calendar days.
+
+3. USER BEHAVIOUR FINDINGS
+------------------------------------------------------------------------------
+  Interactions per user              mean 1,611.6 | median 1,723.0 | std 908.1 | min 94.0 | p95 2,987.2 | max 15,283.0
+  Unique videos per user             mean 1,435.5 | median 1,571.0 | std 751.3 | min 80.0 | p95 2,530.0 | max 3,387.0
+  Avg play_duration per user         mean 9,142.3 | median 8,750.9 | std 2,233.1 | min 1,369.9 | p95 13,256.6 | max 22,584.9
+  Avg watch_ratio per user           mean 0.959 | median 0.932 | std 0.213 | min 0.128 | p95 1.334 | max 2.292
+  Activity inequality: Gini 0.315; top 1% of users = 2.75%, top 10% = 19.49% of interactions.
+  Activity levels (low < 0.5x median = 862; high > 2.0x median = 3,446 interactions):
+    low    :  1,875 users (26.13%), 7.23% of interactions, mean watch_ratio 0.974
+    medium :  5,191 users (72.34%), 88.85% of interactions, mean watch_ratio 0.957
+    high   :    110 users (1.53%), 3.92% of interactions, mean watch_ratio 0.780
+  Activity vs engagement: Spearman rho = -0.099 (negligible).
+  Most active users (user_id: interactions):  3133: 15,283, 4247: 8,478, 1092: 5,675, 4117: 5,663, 3655: 5,440
+
+4. VIDEO POPULARITY FINDINGS
+------------------------------------------------------------------------------
+  Total interactions per video       mean 1,078.0 | median 228.0 | std 1,461.1 | min 1.0 | p95 4,202.1 | max 24,173.0
+  Unique viewers per video           mean 960.2 | median 219.5 | std 1,235.1 | min 1.0 | p95 3,519.6 | max 5,367.0
+  Avg play_duration per video        mean 11,030.7 | median 8,708.6 | std 21,044.4 | min 353.0 | p95 18,419.5 | max 952,443.0
+  Avg watch_ratio per video          mean 1.203 | median 0.997 | std 2.146 | min 0.052 | p95 2.312 | max 135.656
+  Total interactions vs unique viewers (kept distinct throughout):
+    - 11,564,987 interactions correspond to only 10,300,969 distinct (user, video) pairs; 10.93% of interactions are repeat views.
+    - Mean interactions per unique viewer: 1.093 (max 70.00); 21.56% of videos have no repeat views.
+    - Correlation of the two counts across videos: Pearson 0.983, Spearman 0.999.
+    - NOTE: 4,034 videos have more than one distinct video_duration value (median is used in per-video tables).
+  Most popular videos by total interactions (video_id: interactions / unique viewers):
+       8145: 24,173 / 5,175
+       9485: 10,362 / 3,533
+       1037: 8,772 / 5,211
+       8716: 8,567 / 3,510
+       4500: 7,836 / 4,789
+  Most engaging videos by mean watch_ratio (>= 50 interactions; 7,611 videos eligible):
+       9178: mean ratio 4.485 (median 2.401, 119 interactions, duration 3,112)
+       1980: mean ratio 4.149 (median 1.645, 93 interactions, duration 3,623)
+       8448: mean ratio 3.383 (median 1.455, 129 interactions, duration 4,000)
+       5396: mean ratio 3.270 (median 2.061, 144 interactions, duration 3,334)
+       5056: mean ratio 3.073 (median 1.670, 131 interactions, duration 4,321)
+
+5. WATCH BEHAVIOUR AND ENGAGEMENT FINDINGS
+------------------------------------------------------------------------------
+  watch_ratio (all rows)             mean 0.9466 | median 0.7254 | std 1.6788 | min 0.0000 | p95 2.3379 | max 573.4571
+  play_duration (raw units)          mean 9,020.2 | median 7,271.0 | std 15,455.8 | min 0.0 | p95 20,505.7 | max 999,639.0
+  video_duration (raw units)         mean 14,555.4 | median 9,634.0 | std 19,809.4 | min 140.0 | p95 45,604.0 | max 315,072.0
+  watch_ratio skewness 34.02; mean 0.947 vs median 0.725.
+  Below / about / above 1 (tolerance +-0.01): 7,574,693 (65.50%) / 128,924 (1.11%) / 3,861,370 (33.39%); exactly 1.0: 735; exactly 0: 221,968.
+  Extreme watch ratios (flagged only; NOT removed or capped):
+    > 2   :      868,117 rows (7.5064%)
+    > 5   :      106,505 rows (0.9209%)
+    > 10  :       30,702 rows (0.2655%)
+    > 100 :          319 rows (0.0028%)
+    Profile of watch_ratio > 10: 30,702 rows, 4,571 users, 5,096 videos; median video_duration 8,267 (all rows: 9,634); 17.5% are on videos in the shortest 10%; top-10 videos hold 2.0% of them.
+  play_duration vs video_duration: Pearson 0.027, Spearman -0.013 (sample of 500,000); play_duration exceeds video_duration in 33.94% of rows, and is under half of it in 35.79%.
+  Video duration vs watch_ratio: Spearman -0.511 (strong negative).
+    Median watch_ratio by video-duration decile: shortest decile 1.403 -> longest decile 0.135 (means 1.630 -> 0.220).
+  Play duration vs watch_ratio: Spearman 0.806 (strong positive); partly mechanical, because watch_ratio = play_duration / video_duration.
+  Video popularity vs mean engagement: Spearman -0.296 (weak negative); duration-adjusted: -0.186; smoothed duration-adjusted: -0.093.
+  Mean video watch_ratio by popularity quartile: Q1 1.830; Q2 1.082; Q3 0.953; Q4 0.948
+  Reliable-video population: 7,611 videos with at least 50 interactions. Engagement groups use duration-adjusted scores with shrinkage.
+  Shrinkage method: Fixed neutral baseline of 1.0; prior baseline = 1.000; prior strength = 50.
+  Interpretation: shrinkage pulls estimates from videos with fewer interactions toward the prior baseline. This is a ranking heuristic, not a fitted Bayesian model.
+  High-popularity, low adjusted-engagement videos (>= 2,499 interactions; smoothed adjusted score <= 0.915): 313.
+      video 8145: 24,173 interactions, mean ratio 0.229, duration 31,434
+      video 9485: 10,362 interactions, mean ratio 0.267, duration 27,267
+      video 8716: 8,567 interactions, mean ratio 0.270, duration 28,734
+  Lower-popularity, high adjusted-engagement videos (<= 177 interactions; smoothed adjusted score >= 1.059): 429.
+      video 6959: 66 interactions, mean ratio 2.124, smoothed adjusted score 4.056, duration 27,900
+      video 7136: 57 interactions, mean ratio 1.108, smoothed adjusted score 2.238, duration 20,134
+      video 9338: 93 interactions, mean ratio 2.120, smoothed adjusted score 2.019, duration 11,521
+  Repeat viewing:
+    10,300,969 distinct (user, video) pairs; mean 1.123 views per pair (max 1,787).
+    Interactions by number of times the same video was watched by the same user: 1x 80.0%; 2x 16.3%; 3x 1.8%; 4x 0.6%; 5+x 1.3%
+    Mean watch_ratio by view number: 1st 0.960; 2nd 0.875; 3rd 0.708; 4th 0.584; 5th+ 0.571
+    NOTE: 2,186 adjacent same-pair events share an identical timestamp; their within-timestamp order is ambiguous.
+    Mean watch_ratio: pairs seen once 0.973 vs pairs seen repeatedly 0.842.
+    Time between consecutive views of the same pair: median 474.94 h; 26.9% within 1 h, 29.5% within 1 day, 39.8% within 7 days.
+
+6. TEMPORAL FINDINGS
+------------------------------------------------------------------------------
+  Format inspection (done before any conversion):
+    timestamp: dtype float64, raw range 1,592,872,451.373 .. 1,599,694,332.427, median 1,596,682,772.157 => interpreted as Unix seconds; 99.9% of sampled values carry a fractional part.
+    date     : dtype int32, 28 distinct values, 20200705 .. 20200905; 100.0% parse as yyyymmdd.
+    time     : string, e.g. ['2020-07-06 00:14:48.8', '2020-07-06 03:59:50.267']; 100.0% parse as datetimes.
+    Consistency: `time` matches Unix timestamp shifted by +8.00 hours. Consistency: 100.00%..
+    `date` agrees with the date part of `time` in 99.87% and with the local date derived from `timestamp` in 99.87% of sampled rows.
+    Canonical temporal source: timestamp (converted; validated against time).
+  Span: 2020-06-23 .. 2020-09-10; 60 days with data, 20 calendar day(s) without data (2020-07-14, 2020-07-15, 2020-07-16, 2020-07-17, 2020-07-18).
+  Daily interactions: active-day mean 192,750, calendar-day mean 144,562, median 318, min 1, max 676,341, coefficient of variation 1.241.
+  Peak days: 2020-08-05 (676,341), 2020-08-06 (674,503), 2020-08-03 (672,427) | lowest days: 2020-06-23 (1), 2020-06-24 (1), 2020-07-24 (1)
+  Volume change: linear trend 1,528.4 interactions/day (0.793% of the mean per day); first week mean 48 -> last week mean 81,955 (171,149.3%); first half 138,331 -> second half 247,169 (78.7%).
+  INTERPRETATION WARNING: first-to-last week percentage growth is highly sensitive to the unusually small first-week baseline. Do not interpret it as direct evidence of user growth or sustained platform growth.
+  Unusual days (robust |z| > 3.5): 28 - 2020-07-05 (188,240), 2020-07-06 (220,784), 2020-07-07 (258,665), 2020-07-08 (280,352), 2020-07-09 (306,445)
+  Daily active users: mean 3,143 (min 1, max 7,008); 44.2 interactions per active user per day on average.
+  Busiest weekday: Sat (239,010/day); quietest: Tue (150,443/day).
+  Hour of day (UTC+8.00h (offset inferred from the `time` column)): peak hours 10:00 (5.9%), 09:00 (5.8%), 11:00 (5.7%); busiest 3-hour window 09:00-12:00 holds 17.4% of interactions; quietest hour 23:00 (2.0%).
+  User activity over time: users are active on a median of 28 days (mean 26.3, min 5, max 38); 0.1% are active on more than half of the days and 0.0% on every day; 0.0% of users already appear on the first day.
+
+7. LONG-TAIL FINDINGS
+------------------------------------------------------------------------------
+  Share of all interactions generated by the most popular videos:
+    top  1% of videos -> 5.72% of interactions
+    top  5% of videos -> 22.97% of interactions
+    top 10% of videos -> 40.53% of interactions
+    top 20% of videos -> 66.14% of interactions
+  Number of videos needed to reach a share of all interactions:
+    50% of interactions <- 1,426 videos (13.29% of all videos)
+    80% of interactions <- 2,920 videos (27.22% of all videos)
+    90% of interactions <- 3,712 videos (34.60% of all videos)
+  Videos with relatively few interactions (mean 1,078.0, median 228.0): 39.85% have < 10% of the mean; 40.57% have < 50% of the median; 65.58% are below the mean. The least popular half of videos generates 2.70% of interactions.
+  Head / mid / tail segments (by cumulative interaction share):
+    head (first 50% of interactions)  :  1,426 videos (13.29%), 50.02% of interactions, mean 4,056.9 per video
+    mid (next 30%)                    :  1,494 videos (13.93%), 29.98% of interactions, mean 2,320.7 per video
+    tail (last 20%)                   :  7,808 videos (72.78%), 20.00% of interactions, mean 296.2 per video
+  Concentration measures: Gini 0.670, coefficient of variation 1.355, normalised entropy 0.911 (1 = perfectly even), max/median 106.02x.
+
+8. IMPORTANT OBSERVATIONS FOR DESIGNING THE RECOMMENDATION ENGINE
+------------------------------------------------------------------------------
+   1. INTERACTION MATRIX: observed density is 13.38%. The user-item matrix is sparse, so use memory-efficient sparse structures rather than constructing a dense matrix. The observed interactions still provide meaningful collaborative-filtering signal.
+   2. POPULARITY: the top 20% of videos hold 66.14% of interactions (highly concentrated; Gini 0.670) - a popularity baseline will be strong and popularity bias must be monitored (consider debiasing and long-tail coverage metrics).
+   3. LONG TAIL: 39.85% of videos have under 10% of the mean interaction count and the least popular half produces 2.70% of interactions. A substantial tail of low-data items exists; it will need content-based or popularity-smoothed signals.
+   4. USERS: every user has at least 94 interactions (median 1,723, max 15,283; Gini 0.315). There are no near-empty histories in this matrix, so user-level cold start is absent within this dataset; new real-world users still need a separate strategy.
+   5. FEEDBACK SIGNAL: watch_ratio is right-skewed (mean 0.947, median 0.725, skew 34.0) and 33.94% of interactions exceed 1 (max 573.5). Implicit-feedback targets should be built from a robust transform (e.g. log, percentile or per-video normalisation) at model-building time rather than from the raw ratio; the raw data is left untouched here.
+   6. EXTREME VALUES: 30,702 rows exceed 10x; 17.5% of them sit on the shortest 10% of videos. Decide in modelling how to treat them (e.g. winsorise only the training target, never the stored data).
+   7. DURATION BIAS: video_duration vs watch_ratio Spearman rho = -0.511 (a strong duration bias). Engagement should be normalised by duration (e.g. percentile within duration bucket) before being used as a label or for ranking videos.
+   8. POPULARITY vs ENGAGEMENT: Spearman rho = -0.296 (weak negative). Popularity and engagement carry largely independent information, so both should be features; popularity alone is not a proxy for quality.
+   9. HIDDEN GEMS: 429 low-exposure, high-engagement videos and 313 popular-but-low-engagement videos were identified; use these groups to test re-ranking / exploration.
+  10. REPEAT VIEWS: 10.93% of interactions repeat a (user, video) pair (max 1,787 views of one video). Define explicitly whether the model predicts a pair-level aggregate or individual views, and never count interactions as unique viewers.
+  11. REPLAY SIGNAL: pairs watched repeatedly have mean watch_ratio 0.842 vs 0.973 for pairs seen once - repeat count and watch_ratio are both candidate preference signals.
+  12. TIME: data spans 80 calendar days from 2020-06-23 to 2020-09-10, with interactions on 60 days. First-to-last observed-week interaction change is 171,149.3%, but this percentage is sensitive to the unusually small first-week baseline and must not be interpreted as direct user growth. Daily and hourly features use one canonical timestamp-derived clock. Use a chronological train/validation/test split (not a random split) to avoid leakage and measure drift honestly.
+  13. CONTEXT: the busiest 3-hour window (09:00-12:00) holds 17.4% of interactions; hour-of-day and weekday are usable context features.
+
+9. RUN NOTES, ERRORS AND INCOMPLETE ANALYSES
+------------------------------------------------------------------------------
+  No analysis step failed.
+  Figures written : 30 (reports/eda_report/figures/)
+  Tables written  : 29 (reports/eda_report/tables/)
+  Sampling        : scatter/box/hexbin plots and rank correlations use a reproducible random sample of 500,000 rows (seed 42); all counts, groupbys, histograms, deciles and long-tail numbers use the full dataset.
+  Units           : play_duration and video_duration are reported in the dataset's raw units.
+  Runtime         : 65.6 s
